@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Tracker</title>
+    <style>
+        /* This styles the page and centers everything */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9; /* Default light gray background */
+            transition: background-color 0.4s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* This is the class that turns the screen green */
+        body.taken-today {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        /* Styles for the button */
+        button {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            background-color: #007BFF;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Hide the button if pills are already taken */
+        body.taken-today button {
+            display: none;
+        }
+
+        #status-message {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Daily Medication Tracker</h1>
+    <button id="takenButton">I've taken my pills</button>
+    <div id="status-message"></div>
+
+    <script>
+        const button = document.getElementById('takenButton');
+        const statusMessage = document.getElementById('status-message');
+        const body = document.body;
+
+        // Function to check if pills were taken today
+        function checkMedicationStatus() {
+            // Get today's date as a string (e.g., "Tue Mar 17 2026")
+            const today = new Date().toDateString();
+            
+            // Look up the last saved date in the device's storage
+            const lastTakenDate = localStorage.getItem('pillTakenDate');
+
+            if (lastTakenDate === today) {
+                // If the dates match, turn the screen green and update text
+                body.classList.add('taken-today');
+                statusMessage.innerText = "Great job! You are all set for today.";
+            } else {
+                // If it's a new day (or first use), keep default screen
+                body.classList.remove('taken-today');
+                statusMessage.innerText = "Time to take your medication.";
+            }
+        }
+
+        // What happens when you click the button
+        button.addEventListener('click', () => {
+            const today = new Date().toDateString();
+            
+            // Save today's date to storage
+            localStorage.setItem('pillTakenDate', today);
+            
+            // Instantly update the screen
+            checkMedicationStatus();
+        });
+
+        // Run the check immediately when the app loads
+        checkMedicationStatus();
+    </script>
+
+</body>
+</html>
